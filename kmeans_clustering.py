@@ -1,42 +1,32 @@
 import pandas as pd
-import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
 
-# Load dataset
+# Read CSV file
 df = pd.read_csv("Mall_Customers.csv")
 
 # Select features
 X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
 
-# Create KMeans model
-kmeans = KMeans(n_clusters=3, random_state=42)
-
-# Fit model and predict clusters
+# Apply K-Means
+kmeans = KMeans(n_clusters=5, random_state=42)
 df['Cluster'] = kmeans.fit_predict(X)
 
-# Print clustered data
-print("Customer Clusters:")
+# Print output
 print(df)
 
-# Plot clusters
-plt.figure(figsize=(8,6))
+# Plot graph
+plt.figure(figsize=(8,5))
+
 plt.scatter(
     X['Annual Income (k$)'],
     X['Spending Score (1-100)'],
     c=df['Cluster'],
-    s=80
+    s=100
 )
 
-# Plot centroids
-plt.scatter(
-    kmeans.cluster_centers_[:,0],
-    kmeans.cluster_centers_[:,1],
-    s=300,
-    marker='X'
-)
-
-plt.title("Customer Segmentation using K-Means")
 plt.xlabel("Annual Income (k$)")
 plt.ylabel("Spending Score (1-100)")
-plt.grid(True)
+plt.title("Mall Customer Segmentation using K-Means")
+
 plt.show()
